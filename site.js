@@ -27,6 +27,7 @@ const CLEAN_URL_FILES = {
   "/product-loading": "product-loading.html",
   "/start-up-grid": "start-up-grid.html",
   "/ops-manual": "ops-manual.html",
+  "/starting-and-funding-a-business-in-canada": "starting-and-funding-a-business-in-canada.html",
   "/quick-start-guide": "quick-start-guide.html",
 
   "/": "index.html",
@@ -87,7 +88,7 @@ document.addEventListener("click", (event) => {
 // pass url parameters around the website.  especially useful for utm parameters.
 const querystring = location.search.substring(1);
 if (querystring) {
-  document.querySelectorAll("a[href]").forEach((anchor) => {
+  document.querySelectorAll('a[href]:not([href^="mailto:"]):not([href^="tel:"])').forEach((anchor) => {
     const href = anchor.getAttribute("href");
     anchor.setAttribute("href", href + (href.includes("?") ? "&" : "?") + querystring);
   });

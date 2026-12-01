@@ -81,7 +81,9 @@ It is excluded from the sitemap and llms.txt.
 The MADD page includes a PayPal subscription button for the supplied plan
 `P-50R5927021406603JNELCSRY`, with quantity 1 for one participating machine.
 PayPal handles subscription approval; the page displays confirmation, cancellation
-and loading/error messages. The site has no store or ebook pages. `/streampay-portal` and `/vendron-setup` intentionally retain
+and loading/error messages. The unlisted e-book campaign page at
+`/starting-and-funding-a-business-in-canada` accepts email enquiries.
+`/streampay-portal` and `/vendron-setup` intentionally retain
 the source site's unfinished “Title” placeholder content.
 
 Metadata and JSON-LD are inline in the HTML. Keep structured data consistent with

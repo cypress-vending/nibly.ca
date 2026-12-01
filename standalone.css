@@ -36,3 +36,15 @@
 .madd .madd-donation{max-width:680px;margin:0 auto;padding:48px 24px;text-align:center;display:block}
 .madd-donation #paypal-button-container-P-50R5927021406603JNELCSRY{max-width:400px;margin:24px auto;min-height:55px}
 .madd-donation #madd-payment-status:empty{display:none}
+
+.starting-and-funding-a-business-in-canada .site-header { color: var(--cream); }
+.introducing { container-type: inline-size; }
+.introducing h1 { font-size: 13.7cqw; line-height: 1; margin: 0; text-align: center; }
+.ebook-request {
+  padding: clamp(2rem, 5vw, 5rem) 1.5rem;
+  background: var(--cream);
+  text-align: center;
+}
+.ebook-request img { width: min(100%, 18rem); margin: 0 auto; border-radius: 1rem; }
+.ebook-request h2 { margin: 1.25rem auto; max-width: 24rem; font: inherit; color: var(--blue); }
+.ebook-request .button { width: fit-content; margin: 0 auto; background: var(--blue); color: white; }
