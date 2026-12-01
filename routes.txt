@@ -115,3 +115,8 @@
 /best-kind-vending-business-start.html /best-kind-vending-business-start 301
 /best-kind-vending-business-start/ /best-kind-vending-business-start 301
 /best-kind-vending-business-start /best-kind-vending-business-start.html 200
+
+# E-book campaign landing page
+/starting-and-funding-a-business-in-canada.html /starting-and-funding-a-business-in-canada 301
+/starting-and-funding-a-business-in-canada/ /starting-and-funding-a-business-in-canada 301
+/starting-and-funding-a-business-in-canada /starting-and-funding-a-business-in-canada.html 200
