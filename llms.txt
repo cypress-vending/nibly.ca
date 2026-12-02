@@ -36,23 +36,3 @@ The main sales enquiry forms connect to HubSpot. The separate service request fo
 ## Standalone pages and operator resources
 
 - [Request Product & Service](request.html): Product and service request form; submissions are not connected yet.
-- [Madd Canada Partnership](madd.html): Partnership information; online donation controls are omitted.
-- [Vendron Touchscreen](vendron-touchscreen.html): Links to the original downloadable PDF manual.
-- [Vendron Exit](vendron-exit.html): Links to the original downloadable PDF manual.
-- [Stream Pay Installation](streampay-installation.html): Links to the original downloadable PDF manual.
-- [Streampay Portal](streampay-portal.html): Placeholder page retained from the original site; no manual content is available here yet.
-- [Quick Start Supplement](quick-start-supplement.html): Links to the original downloadable PDF manual.
-- [Vendron Setup](vendron-setup.html): Placeholder page retained from the original site; no manual content is available here yet.
-- [Product Loading](product-loading.html): Links to the original downloadable PDF manual.
-- [Start Up Grid](start-up-grid.html): Links to the original downloadable PDF manual.
-- [Operations Manual](ops-manual.html): Links to the original downloadable operations manual PDF.
-- [Quick Start Guide](quick-start-guide.html): Links to the original downloadable PDF manual.
-
-## Sales representative demos
-
-- [Pat Nibly demo](pat.html): Demo video, meeting booking and PDF info kit.
-- [Graham Nibly demo](graham.html): Demo video, meeting booking and PDF info kit.
-- [Jeff Nibly demo](jeff.html): Demo video, meeting booking and PDF info kit.
-- [Matt Nibly demo](matt.html): Demo video, meeting booking and PDF info kit.
-- [Mackenzie Nibly demo](mackenzie.html): Demo video, meeting booking and PDF info kit.
-- [Travis Nibly demo](travis.html): Original unfinished demo page; booking/contact links are not configured.
