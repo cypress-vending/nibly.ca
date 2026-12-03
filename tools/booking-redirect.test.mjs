@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { connectBookingRedirect, bookingFormIds, bookingUrl } from '../booking-redirect.mjs';
+import { connectBookingRedirect, bookingFormIds, bookingUrl, bookingRedirectEnabled } from '../booking-redirect.mjs';
 import { connectHubSpotConversions } from '../business/tracking/hubspot-conversions.mjs';
 
 const enquiryFormId = '584606a2-c862-4806-9216-923f18c529fd';
@@ -9,7 +9,7 @@ const campaignFormId = '915079cb-bc34-4b07-9079-26e9c3e19248';
 const serviceFormId = '2ff4c7dd-449f-469a-a5b1-68c8db99fb0a';
 const root = new URL('../', import.meta.url);
 
-function fixture(formId = campaignFormId) {
+function fixture(formId = campaignFormId, enabled = true) {
   const windowRef = new EventTarget(), frames = [], timers = [], visits = [];
   Object.assign(windowRef, {
     location: { assign: url => visits.push(url) },
@@ -20,7 +20,7 @@ function fixture(formId = campaignFormId) {
       getFormId: () => formId, getConversionId: () => 'conversion-test-001',
     }) },
   });
-  connectBookingRedirect({ windowRef });
+  connectBookingRedirect({ windowRef, enabled });
   return {
     windowRef, frames, timers, visits,
     emit: (name = 'hs-form-event:on-submission:success', id = formId) =>
@@ -28,6 +28,18 @@ function fixture(formId = campaignFormId) {
     paint: () => frames.splice(0).forEach(callback => callback()),
   };
 }
+
+test('the booking redirect is switched off on every form (Travis Grubb request, Dec 3 2026)', () => {
+  assert.equal(bookingRedirectEnabled, false);
+  for (const formId of [enquiryFormId, campaignFormId]) {
+    const f = fixture(formId, bookingRedirectEnabled);
+    f.emit();
+    f.paint(); f.paint();
+    assert.equal(f.frames.length, 0);
+    assert.equal(f.timers.length, 0);
+    assert.deepEqual(f.visits, []);
+  }
+});
 
 test('the Calendly round robin is the booking destination for both sales forms', () => {
   assert.equal(bookingUrl, 'https://calendly.com/d/cv5w-hbr-rdr/nibly-meeting');

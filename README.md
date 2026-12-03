@@ -27,7 +27,7 @@ same live HubSpot embed (portal `22691627`, form
 and submits real enquiries to HubSpot. The old static form markup and its
 browser-native validation are gone from all four pages; `site.js` no longer
 does any form handling, only the mobile menu. Privacy Policy has no enquiry
-form. After a successful submission, `booking-redirect.mjs` (loaded as a module
+form. Disabled since Dec 3, 2026 (Travis Grubb emailed Chris at 1:42 pm Toronto time requesting it): `bookingRedirectEnabled` in `booking-redirect.mjs` is `false`, so visitors stay on HubSpot's confirmation. Set it to `true` to restore the redirect. When enabled, after a successful submission, `booking-redirect.mjs` (loaded as a module
 on those four pages) shows HubSpot's confirmation for one second, then sends
 the visitor to the Calendly round robin,
 https://calendly.com/d/cv5w-hbr-rdr/nibly-meeting. The campaign pages use the

@@ -1,5 +1,10 @@
 // After a successful sales enquiry, leave HubSpot's confirmation visible for a
 // second, then send the visitor to the Calendly round robin to book a call.
+//
+// DISABLED: Travis Grubb emailed Chris on Dec 3, 2026 at 1:42 pm Toronto time
+// and requested that the calendar booking redirects be turned off on all forms.
+// Visitors now stay on HubSpot's confirmation. Set this to true to restore them.
+export const bookingRedirectEnabled = false;
 export const bookingUrl = 'https://calendly.com/d/cv5w-hbr-rdr/nibly-meeting';
 
 export const bookingFormIds = Object.freeze([
@@ -7,7 +12,10 @@ export const bookingFormIds = Object.freeze([
   '915079cb-bc34-4b07-9079-26e9c3e19248', // /business, /side-hustle, /franchise
 ]);
 
-export function connectBookingRedirect({ windowRef = window, formIds = bookingFormIds } = {}) {
+export function connectBookingRedirect({
+  windowRef = window, formIds = bookingFormIds, enabled = bookingRedirectEnabled,
+} = {}) {
+  if (!enabled) return;
   let scheduled = false;
   windowRef.addEventListener('hs-form-event:on-submission:success', event => {
     if (!formIds.includes(event.detail?.formId) || scheduled) return;
