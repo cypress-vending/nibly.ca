@@ -21,9 +21,20 @@ Static marketing site for Nibly (AI vending machines, Cypress Vending Corp.), se
 
 ## Where things stand
 
-- Latest work: Calendly booking redirect disabled on all forms via `bookingRedirectEnabled = false` in `booking-redirect.mjs` (branch `disable-calendly-form-redirects`), at Travis Grubb's request by email to Chris on Dec 3, 2026, 1:42 pm Toronto time.
+- Latest work: Calendly booking redirect disabled on all forms via `bookingRedirectEnabled = false` in `booking-redirect.mjs` (PR #72, merged), at Travis Grubb's request by email to Chris on Dec 3, 2026, 1:42 pm Toronto time. Expected to come back; see "Re-enabling the Calendly booking redirect" below.
 - Before that: every sales form (Home, The Machine, Locations, Contact Us, /business, /side-hustle, /franchise) redirects to the Calendly round robin after submit via root `booking-redirect.mjs` (branch `calendly-redirect-all-forms`).
 - Earlier: `/meet` booking redirect.
 - Known issue on main: `people-find-locations-for-their-vending-machines.html` is not registered in `standalone-pages.json`/`routes.txt`, so `tools/check_site.py` fails its page inventory check.
 - Earlier: testimonials page, Meta pixel everywhere, business form redirect to Calendly, ops manual restored, approved copy on Home/The Machine/Locations.
 - Open items from README: service request form still disconnected, Travis rep page unfinished, production launch checklist in README "Hosting status".
+
+## Re-enabling the Calendly booking redirect
+
+The redirect was switched off on Dec 3, 2026 (PR #72) and is expected to come back. Nothing was removed, so turning it back on is one flag plus cleanup:
+
+1. In `booking-redirect.mjs`, change `export const bookingRedirectEnabled = false;` to `true`, and delete the "DISABLED: ..." comment above it. This restores the redirect on all seven form pages (Home, The Machine, Locations, Contact Us, /business, /side-hustle, /franchise). No HTML changes are needed; every page still loads the module.
+2. In `tools/booking-redirect.test.mjs`, delete the test "the booking redirect is switched off on every form (Travis Grubb request, Dec 3 2026)" and remove `bookingRedirectEnabled` from the import. The remaining tests already cover the working redirect.
+3. Remove the sentence starting "Disabled since Dec 3, 2026" and the words "When enabled," that follow it in `README.md` (Home/enquiry form section) and `business/README.md`.
+4. In this file, update the "Latest work" line and the `booking-redirect.mjs` "(currently disabled by flag)" note, and delete this section.
+5. Run `node --test tools/*.test.mjs` (all must pass) and `python3 tools/check_business.py`.
+6. Open a PR to `main`. Alternative to steps 1 to 4: `git revert 90e9fa1` (the PR #72 merge commit), then resolve any conflicts with later edits to those files.

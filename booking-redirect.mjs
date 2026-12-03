@@ -3,7 +3,8 @@
 //
 // DISABLED: Travis Grubb emailed Chris on Dec 3, 2026 at 1:42 pm Toronto time
 // and requested that the calendar booking redirects be turned off on all forms.
-// Visitors now stay on HubSpot's confirmation. Set this to true to restore them.
+// Visitors now stay on HubSpot's confirmation. Set this to true to restore them;
+// see "Re-enabling the Calendly booking redirect" in HANDOFF.md for the cleanup.
 export const bookingRedirectEnabled = false;
 export const bookingUrl = 'https://calendly.com/d/cv5w-hbr-rdr/nibly-meeting';
 
