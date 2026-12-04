@@ -63,6 +63,11 @@ docs = {name: Document((ROOT / name).read_text()).root for name in PAGES}
 # /meet is the noindex email step in front of the cypress-webtools booking page.
 additional_pages = {'business/index.html', 'side-hustle/index.html', 'franchise/index.html', 'request-v1.html', 'meet.html'}
 all_pages = {str(p.relative_to(ROOT)) for p in ROOT.rglob('*.html') if '.git' not in p.parts}
+# GitHub Pages serves this document on missing routes, including the parked pages.
+error_page = Document((ROOT / '404.html').read_text()).root
+assert any(n.attrs.get('name') == 'robots' and n.attrs.get('content') == 'noindex' for n in error_page.find('meta'))
+assert any(a.attrs.get('href') == '/' for a in error_page.find('a'))
+all_pages.remove('404.html')
 assert all_pages == set(PAGES) | additional_pages, 'Unexpected public page'
 meet = (ROOT / 'meet.html').read_text()
 assert "location.replace('https://profitpad-inc.github.io/cypress-webtools/book/' + location.search + location.hash)" in meet
@@ -150,7 +155,13 @@ for name, doc in docs.items():
     assert not re.search(r'\b(TODO|AggregateOffer|ShoppingCart)\b', (ROOT / name).read_text()), name
 assert len(titles) == len(descriptions) == len(PAGES), 'Duplicate metadata'
 sitemap = ET.parse(ROOT / 'sitemap.xml')
-assert {n.text for n in sitemap.findall('.//{*}loc')} == canonical_urls, 'Sitemap/canonical mismatch'
+# All original pages stay checked above, but only Home is published during the pause.
+assert {n.text for n in sitemap.findall('.//{*}loc')} == {DOMAIN + '/'}, 'Only Home should be listed'
+home = (ROOT / 'index.html').read_text()
+assert 'Nibly is not currently available in Canada. Please check back again soon for updates.' in docs['index.html'].find('main')[0].text()
+assert not re.search(r'hsforms|hs-form-frame|<form|tel:|telephone|604[ .-]?638[ .-]?6078', home, re.I)
+assert all(urlsplit(a.attrs['href']).path in ('', '/') or urlsplit(a.attrs['href']).scheme
+           for a in docs['index.html'].find('a')), 'Home links to an unpublished page'
 robots = (ROOT / 'robots.txt').read_text()
 assert 'User-agent: *\nAllow: /' in robots and DOMAIN + '/sitemap.xml' in robots
 request_doc = docs['request.html']
