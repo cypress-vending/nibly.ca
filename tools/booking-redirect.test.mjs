@@ -73,7 +73,9 @@ test('loading, failed submissions, the service form and unrelated forms never re
 });
 
 test('every sales form page loads the redirect, and the service request page does not', () => {
-  for (const page of ['index.html', 'the-machine.html', 'locations.html', 'contact-us.html']) {
+  const home = readFileSync(new URL('index.html', root), 'utf8');
+  assert.doesNotMatch(home, /hs-form-frame|data-form-id|booking-redirect/);
+  for (const page of ['the-machine.html', 'locations.html', 'contact-us.html']) {
     const html = readFileSync(new URL(page, root), 'utf8');
     assert.ok(html.includes(`data-form-id="${enquiryFormId}"`), page);
     assert.equal(html.split('<script type="module" src="booking-redirect.mjs"></script>').length, 2, page);

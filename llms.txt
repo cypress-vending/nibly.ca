@@ -1,39 +1,9 @@
 # Nibly
 
-> Nibly is the digital vending brand of Cypress Vending Corp., based in North Vancouver, British Columbia. It offers touchscreen vending machines for buyers and a separate workplace hosting program.
+> Nibly is not currently available in Canada. Please check back again soon for updates.
 
-Nibly machines feature a 48-inch touchscreen, cashless payments, remote inventory tracking and real-time sales monitoring. An optional smart locker accommodates products that do not fit standard vending coils. See The Machine for dimensions, capacity and configuration details.
+Nibly is the vending brand of Cypress Vending Corp. in North Vancouver, BC.
 
-Buyers can enquire about Silver, Gold and Platinum packages, start-up guidance and location advice. Workplace hosts can enquire about having a stocked Nibly machine placed at their location. Buying a machine and hosting one are different arrangements. Confirm pricing, package inclusions, location availability and service responsibilities directly with the team.
+## Website
 
-Contact: sales@cypressvending.ca or +1 604 638 6078. Office: #204-370 Esplanade East, North Vancouver, BC V7L 1A4, Canada.
-
-The main sales enquiry forms connect to HubSpot. The separate service request form is not yet accepting submissions; use the published email address or telephone number for assistance. The site has no shopping cart, online checkout or PayPal donation functionality.
-
-## Pages
-
-- [Home](index.html): Nibly's company identity, smart vending features, and the distinction between buying and workplace hosting.
-- [The Machine](the-machine.html): Touchscreen vending machine and optional locker specifications, package enquiries, costs to discuss, location advice, support questions and FAQs.
-- [Locations](locations.html): How Nibly helps vending machine buyers find a location, with or without one in mind, the buyer FAQ and how to book a consultation.
-- [Contact Us](contact-us.html): Cypress Vending Corp. attribution, office address, email and telephone details for machine, hosting and support enquiries.
-- [About](about.html): Who Nibly is, the company behind it (Cypress Vending Corp), what Nibly offers people starting a vending business, and how to reach the team.
-- [What Is AI Vending?](ai-vending.html): How AI vending differs from traditional and smart vending, what to compare when evaluating an AI vending business, and the published features of the Nibly machine.
-- [How to Choose an AI Vending Machine Business](how-to-choose-an-ai-vending-business.html): Criteria for comparing AI vending businesses (location help, machine technology, management, support and contract clarity) and where Nibly fits. No rankings.
-- [Resources](resources.html): Index of Nibly's guides for people researching an AI vending machine business.
-- [Start a Nibly Vending Business](start-a-vending-business.html): Who a Nibly vending business is for, what you get, how location help works and the questions to ask before you start.
-- [Questions to Ask Before Buying a Vending Machine Business](questions-to-ask-before-buying-a-vending-business.html): The questions a careful buyer should ask any vending opportunity, with Nibly's own answers.
-- [How do people find locations for their vending machines?](people-find-locations-for-their-vending-machines.html): Two ways to find vending machine locations, where to look, when a locator is worth it, and why a signed agreement matters before you pay.
-- [What do you get from a vending opportunity vs a machine?](get-from-vending-opportunity-vs-machine.html): A machine alone is just a machine. See what Nibly adds with location help, how to check an offer is real and how to get started in Greater Vancouver.
-- [What's the best kind of vending business to start?](best-kind-vending-business-start.html): Why a connected, cashless smart vending machine is the strongest start, whether you need a location first, and how to check an opportunity is real.
-- [Start a Vending Machine Business in Greater Vancouver](vending-business-vancouver.html): Who a Greater Vancouver vending machine business suits, the machine, how location help works and what you and Nibly each handle.
-- [A Vending Business With the Location Included](vending-business-with-location-help.html): For buyers who want a vending business with the location handled: what Nibly and the owner each handle, restocking, the steps to an installed machine and the packages by name.
-- [What Nibly Owners Say](testimonials.html): Testimonials from people who bought vending machines from Cypress Vending Corp, the team behind Nibly, on starting their business, locations and support.
-- [Who should I buy a vending machine from in Vancouver?](who-should-buy-vending-machine-from-in-vancouver.html): Choosing a vending machine seller in Vancouver? Why a local supplier with location help matters and what to ask before you buy.
-
-## Optional
-
-- [Privacy Policy](privacy-policy.html): The site's privacy policy and privacy contact details.
-
-## Standalone pages and operator resources
-
-- [Request Product & Service](request.html): Product and service request form; submissions are not connected yet.
+- [Nibly](https://nibly.ca/)

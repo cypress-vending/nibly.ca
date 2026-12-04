@@ -1,0 +1,31 @@
+# Temporary homepage-only deployment. Keep the full site in Git for relaunch.
+# Jekyll checks includes before exclusions, matching filenames within assets too.
+exclude: ["*"]
+include:
+  - CNAME
+  - index.html
+  - 404.html
+  - styles.css
+  - favicon.ico
+  - favicon.png
+  - robots.txt
+  - sitemap.xml
+  - llms.txt
+  - assets
+  - 1749513421943-WSMU8E1J78UGQIRA4ZC6-unsplash-image-7r5jMqhgg00.jpg
+  - DSC_3607Web.png
+  - Nibly-Snacks-And-Drinks-product-3423.jpg
+  - Nibly-Touch-Screen-VendingMachine-Office1.jpg
+  - Nibly-TouchScreen-VendingMachine-Offce2.jpg
+  - Nibly-Touchscreen-Vending-Machine-Office4.jpg
+  - NiblyVendingMachineBusiness-Cellphone.jpg
+  - Nibly_SecondaryLogo_Rev.png
+  - facebook.svg
+  - instagram.svg
+  - piepie-n4-00000000000000007735c410.woff2
+  - poppins-i4-00000000000000007735fdb1.woff2
+  - poppins-i7-00000000000000007735fdb8.woff2
+  - poppins-n4-00000000000000007735fdb4.woff2
+  - poppins-n7-00000000000000007735fdbb.woff2
+  - scallops.svg
+  - the-organic-crave--iiUeBRVEKQ-unsplash.jpg
