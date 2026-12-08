@@ -1,4 +1,4 @@
-# Temporary homepage-only deployment. Keep the full site in Git for relaunch.
+# Only the homepage is listed. Keep support and sales links accessible by URL.
 # Jekyll checks includes before exclusions, matching filenames within assets too.
 exclude: ["*"]
 include:
@@ -11,21 +11,53 @@ include:
   - robots.txt
   - sitemap.xml
   - llms.txt
+  - privacy-policy.html
+  - standalone.css
+  - rep-pages.css
+  - madd-paypal.js
+
+  # Existing operator links, including the machine QR code.
+  - request.html
+  - madd.html
+  - ops-manual.html
+  - quick-start-guide.html
+  - quick-start-supplement.html
+  - start-up-grid.html
+  - product-loading.html
+  - streampay-installation.html
+  - streampay-portal.html
+  - vendron-setup.html
+  - vendron-touchscreen.html
+  - vendron-exit.html
+
+  # Unlisted demos, booking and campaign pages.
+  - pat.html
+  - graham.html
+  - jeff.html
+  - mackenzie.html
+  - matt.html
+  - travis.html
+  - starting-and-funding-a-business-in-canada.html
+  - meet.html
+  - business
+  - franchise
+  - side-hustle
+  - baseline.css
+  - baseline.js
+  - site-config.js
+  - booking-redirect.mjs
+  - tracking
+  - hubspot-conversions.mjs
+  - nibly-tracking.mjs
+
+  # Match just the s directory. A literal s also matches other s-prefixed pages.
+  - "[s]"
+  - "*.pdf"
   - assets
-  - 1749513421943-WSMU8E1J78UGQIRA4ZC6-unsplash-image-7r5jMqhgg00.jpg
-  - DSC_3607Web.png
-  - Nibly-Snacks-And-Drinks-product-3423.jpg
-  - Nibly-Touch-Screen-VendingMachine-Office1.jpg
-  - Nibly-TouchScreen-VendingMachine-Offce2.jpg
-  - Nibly-Touchscreen-Vending-Machine-Office4.jpg
-  - NiblyVendingMachineBusiness-Cellphone.jpg
-  - Nibly_SecondaryLogo_Rev.png
-  - facebook.svg
-  - instagram.svg
-  - piepie-n4-00000000000000007735c410.woff2
-  - poppins-i4-00000000000000007735fdb1.woff2
-  - poppins-i7-00000000000000007735fdb8.woff2
-  - poppins-n4-00000000000000007735fdb4.woff2
-  - poppins-n7-00000000000000007735fdbb.woff2
-  - scallops.svg
-  - the-organic-crave--iiUeBRVEKQ-unsplash.jpg
+  - "*.jpg"
+  - "*.png"
+  - "*.webp"
+  - "*.svg"
+  - "*.mp4"
+  - "*.ttf"
+  - "*.woff2"
