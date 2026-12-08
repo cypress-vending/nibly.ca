@@ -155,7 +155,7 @@ for name, doc in docs.items():
     assert not re.search(r'\b(TODO|AggregateOffer|ShoppingCart)\b', (ROOT / name).read_text()), name
 assert len(titles) == len(descriptions) == len(PAGES), 'Duplicate metadata'
 sitemap = ET.parse(ROOT / 'sitemap.xml')
-# All original pages stay checked above, but only Home is published during the pause.
+# Direct links stay out of the homepage and sitemap during the pause.
 assert {n.text for n in sitemap.findall('.//{*}loc')} == {DOMAIN + '/'}, 'Only Home should be listed'
 home = (ROOT / 'index.html').read_text()
 assert 'Nibly is not currently available in Canada. Please check back again soon for updates.' in docs['index.html'].find('main')[0].text()
@@ -164,7 +164,13 @@ assert all(urlsplit(a.attrs['href']).path in ('', '/') or urlsplit(a.attrs['href
            for a in docs['index.html'].find('a')), 'Home links to an unpublished page'
 robots = (ROOT / 'robots.txt').read_text()
 assert 'User-agent: *\nAllow: /' in robots and DOMAIN + '/sitemap.xml' in robots
+# Machine stickers and onboarding emails must still work during the sales pause.
+for page in ('request.html', 'madd.html', 'ops-manual.html', 'quick-start-guide.html'):
+    assert any(n.attrs.get('name') == 'robots' and 'noindex' in n.attrs.get('content', '')
+               for n in docs[page].find('meta')), (page, 'Direct link must remain unlisted')
 request_doc = docs['request.html']
+assert any(n.attrs.get('src') == 'https://js.hsforms.net/forms/embed/22691627.js'
+           for n in request_doc.find('script')), 'Missing service form loader'
 service_embeds = [n for n in request_doc.find() if 'hs-form-frame' in n.attrs.get('class', '').split()]
 assert len(service_embeds) == 1 and service_embeds[0].attrs.get('data-form-id') == '2ff4c7dd-449f-469a-a5b1-68c8db99fb0a'
 assert service_embeds[0].attrs.get('data-portal-id') == '22691627'
