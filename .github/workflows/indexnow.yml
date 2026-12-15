@@ -1,8 +1,6 @@
 name: IndexNow
 on:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
+  push:
     branches: [main]
 
 permissions:
@@ -11,20 +9,31 @@ permissions:
 
 jobs:
   notify:
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_sha == github.sha
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     concurrency: nibly-indexnow
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Find the last successful notification
+      - name: Wait for this revision to go live on GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          while true; do
+            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA" \
+              --jq '[.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment")][0].conclusion // "pending"')
+            case "$result" in
+              success) break ;;
+              pending) sleep 10 ;;
+              *) echo "Pages deployment ended with $result"; exit 1 ;;
+            esac
+          done
+      - name: Notify IndexNow about published changes
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/indexnow.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty')
-          echo "BASE=${base:-HEAD^}" >> "$GITHUB_ENV"
-      - name: Notify IndexNow about published changes
-        run: python3 tools/indexnow.py "$BASE" --submit
+          # First run includes the verification file added in the activation release.
+          python3 tools/indexnow.py "${base:-21f701ebc7c4a75334127147e396421790478dcc}" --submit
