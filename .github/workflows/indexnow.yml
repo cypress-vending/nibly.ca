@@ -1,0 +1,30 @@
+name: IndexNow
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  notify:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_sha == github.sha
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency: nibly-indexnow
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Find the last successful notification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/indexnow.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty')
+          echo "BASE=${base:-HEAD^}" >> "$GITHUB_ENV"
+      - name: Notify IndexNow about published changes
+        run: python3 tools/indexnow.py "$BASE" --submit
